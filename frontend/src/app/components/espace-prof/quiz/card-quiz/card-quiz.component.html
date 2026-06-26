@@ -1,0 +1,20 @@
+<div class="card">
+  <h3>Quiz : <b>{{quiz.name}}</b></h3>
+
+  <h4>Nombre de questions</h4>
+  <span>{{ quiz.questions.length }}</span>
+
+  <h4>Groupes associés</h4>
+  @for (group of quiz.groups; track group){
+    <span>{{ group.name }}</span>
+  }
+
+  <div class="actions">
+    <button mat-icon-button (click)="editQuiz(quiz)">
+      <mat-icon>edit</mat-icon>
+    </button>
+    <button mat-icon-button (click)="openConfirmDialog()">
+      <mat-icon>delete</mat-icon>
+    </button>
+  </div>
+</div>

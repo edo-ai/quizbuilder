@@ -1,0 +1,112 @@
+@if (quiz) {
+  <div class="grid">
+    <div class="info">
+      <h2 class="step-title">Modifier le quiz</h2>
+
+      <div class="quiz-header">
+        <!-- Nom du quiz -->
+        <div class="quiz-name-container">
+          <span class="pre-title">Nom du quiz</span>
+          <div class="quiz-name">
+            <mat-form-field appearance="outline">
+              <input matInput [formControl]="quizNameControl"/>
+              @if (quizNameControl.hasError('required')) {
+                <mat-error>
+                  Le nom du quiz est obligatoire.
+                </mat-error>
+              }
+
+            </mat-form-field>
+          </div>
+        </div>
+
+        <!-- Catégorie -->
+        <div class="category-container">
+          <span class="pre-title">Catégorie</span>
+          <div class="category">
+            <mat-form-field appearance="outline">
+              <mat-select [formControl]="categoryControl">
+                @for (category of categories; track category) {
+                  <mat-option [value]="category.id">
+                    {{ category.name }}
+                  </mat-option>
+                }
+              </mat-select>
+              @if (categoryControl.hasError('required')) {
+                <mat-error>
+                  La catégorie est obligatoire.
+                </mat-error>
+              }
+            </mat-form-field>
+          </div>
+        </div>
+      </div>
+
+      <!-- Questions -->
+      <span class="pre-title">Questions</span>
+      <div class="questions-list">
+        @for (question of questions; track question) {
+          <div class="question">
+            <div class="question-content">{{ question.name }}</div>
+            <div class="question-actions">
+              <button mat-icon-button>
+                <mat-icon (click)="examineQuestion(question)">visibility</mat-icon>
+              </button>
+              <button mat-icon-button>
+                <mat-icon (click)="removeQuestion(question)">remove</mat-icon>
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Erreur si aucune question n'est ajoutée -->
+      @if (questions.length === 0) {
+        <mat-error>
+          Vous devez ajouter au moins une question.
+        </mat-error>
+      }
+
+      <div class="actions">
+        <button class="btn-action" mat-fab extended (click)="addQuestion()">
+          <mat-icon>add</mat-icon>
+          Ajouter une question
+        </button>
+      </div>
+    </div>
+
+    <!-- Gestion des groupes -->
+    <div class="groups">
+      <h2 class="step-title">Affilier aux groupes</h2>
+      <div>
+        @for (group of selectedGroups; track group) {
+          <div class="group">
+            {{ group.name }}
+            <button mat-icon-button (click)="removeGroup(group)">
+              <mat-icon>remove</mat-icon>
+            </button>
+          </div>
+        }
+      </div>
+      <div>
+        <h3>Liste des groupes</h3>
+        @for (group of availableGroups; track group) {
+          <div class="group">
+            {{ group.name }}
+            <button mat-icon-button (click)="addGroup(group)">
+              <mat-icon>add</mat-icon>
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Bouton de sauvegarde -->
+  <div class="save">
+    <button class="btn-action" mat-fab extended (click)="saveQuiz()">
+      <mat-icon>save</mat-icon>
+      Modifier ce quiz
+    </button>
+  </div>
+}

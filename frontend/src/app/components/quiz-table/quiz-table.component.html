@@ -1,0 +1,52 @@
+<!-- quiz-table.component.html -->
+<div class="quiz-container">
+  <div class="filter-section">
+    <mat-form-field appearance="outline">
+      <mat-label>Filtrer par catégorie</mat-label>
+      <mat-select value="all" (selectionChange)="filterByCategory($event.value)">
+        <mat-option value="all">Toutes les catégories</mat-option>
+        @for (category of categories; track category) {
+          <mat-option [value]="category.id">
+            {{ category.name }}
+          </mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <table mat-table [dataSource]="tableDataSource" class="mat-elevation-z8">
+    <!-- Colonne pour le nom -->
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef>Nom</th>
+      <td mat-cell *matCellDef="let element">{{ element.name }}</td>
+    </ng-container>
+
+    <!-- Colonne pour la catégorie -->
+    <ng-container matColumnDef="categorie">
+      <th mat-header-cell *matHeaderCellDef>Catégorie</th>
+      <td mat-cell *matCellDef="let element">
+        {{ element.category.name }}
+      </td>
+    </ng-container>
+
+    <!-- Colonne pour le nombre de questions -->
+    <ng-container matColumnDef="nb_questions">
+      <th mat-header-cell *matHeaderCellDef>Nombre de questions</th>
+      <td mat-cell *matCellDef="let element">{{ element.questions.length }}</td>
+    </ng-container>
+
+    <!-- Colonne pour "Faire ce quiz" -->
+    <ng-container matColumnDef="faire_quizz">
+      <th mat-header-cell *matHeaderCellDef></th>
+      <td class="go-quiz" mat-cell *matCellDef="let element">
+        <a class="go-quiz-button" routerLink="quiz/{{element.id}}">
+          Faire ce quiz
+          <mat-icon>arrow_right_alt</mat-icon>
+        </a>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+</div>

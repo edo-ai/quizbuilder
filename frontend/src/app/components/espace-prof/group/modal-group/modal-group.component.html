@@ -1,0 +1,97 @@
+<div class="dialog">
+  <h2 class="dialog-title" mat-dialog-title>
+    {{ isEditMode ? 'Modifier le groupe' : 'Créer un groupe' }}
+  </h2>
+
+  <div class="dialog-content">
+    <!-- Nom du groupe -->
+    <mat-form-field appearance="outline" class="response-input">
+      <mat-label>Nom du groupe</mat-label>
+      <input matInput [formControl]="nameControl" placeholder="Entrer le nom du groupe"/>
+      @if (nameControl.hasError('required')) {
+        <mat-error>
+          Le nom du groupe est requis
+        </mat-error>
+      }
+    </mat-form-field>
+
+    <!-- Utilisateurs dans le groupe -->
+    <div class="users-in-group">
+      <h3>Personnes dans le groupe</h3>
+      @if (selectedUsers.data.length == 0) {
+        <mat-error>
+          Aucun utilisateur dans le groupe
+        </mat-error>
+      } @else {
+        <table mat-table [dataSource]="selectedUsers" class="mat-elevation-z8" matSort>
+          <ng-container matColumnDef="mail">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Email</th>
+            <td mat-cell *matCellDef="let element">{{ element.mail }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="role">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Role</th>
+            <td mat-cell *matCellDef="let element">{{ element.role | titlecase }}</td>
+          </ng-container>
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Actions</th>
+            <td mat-cell *matCellDef="let element">
+              <div class="actions-cell">
+                <button mat-icon-button (click)="removeUserFromGroup(element)">
+                  <mat-icon>remove</mat-icon>
+                </button>
+              </div>
+            </td>
+          </ng-container>
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+      }
+    </div>
+
+
+    <!-- Liste des utilisateurs -->
+    <div class="users">
+      <h3>Liste des utilisateurs</h3>
+      <table mat-table [dataSource]="availableUsers" class="mat-elevation-z8" matSort>
+        <ng-container matColumnDef="mail">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Email</th>
+          <td mat-cell *matCellDef="let element">{{ element.mail }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="role">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Role</th>
+          <td mat-cell *matCellDef="let element">{{ element.role | titlecase }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Actions</th>
+          <td mat-cell *matCellDef="let element">
+            <div class="actions-cell">
+              <button mat-icon-button (click)="addUserToGroupList(element)">
+                <mat-icon>add</mat-icon>
+              </button>
+            </div>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Actions du dialog -->
+  <mat-dialog-actions class="dialog-actions">
+    <button mat-button type="button" (click)="closeDialog()">Annuler</button>
+    <button
+      mat-button
+      color="primary"
+      type="submit"
+      (click)="onSubmit()"
+      [disabled]="nameControl.invalid"
+    >
+      {{ isEditMode ? 'Enregistrer' : 'Créer' }}
+    </button>
+  </mat-dialog-actions>
+</div>

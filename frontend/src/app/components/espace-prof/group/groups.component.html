@@ -1,0 +1,13 @@
+<div>
+  <h2>
+    Gestion des groupes
+  </h2>
+  <div class="contenu">
+    <div class="grid">
+      @for (group of groups; track group) {
+        <app-card-group (delete)="deleteGroup($event)" (update)="onUpdateGroup($event)" [group]="group"></app-card-group>
+      }
+    </div>
+    <button class="btn-action" mat-flat-button (click)="addNewGroup()">Créer un nouveau groupe</button>
+  </div>
+</div>

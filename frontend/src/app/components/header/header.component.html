@@ -1,0 +1,39 @@
+<header>
+  <div class="header">
+    <div class="logo">
+      <a routerLink="/"> <img src="assets/logo.png" alt="Inserer le logo"></a>
+    </div>
+    @if (user) {
+      @if (user.role == Role.ADMIN) {
+        <div class="role-selector">
+          <mat-form-field appearance="outline">
+            <mat-label>Changer de rôle</mat-label>
+            <mat-select (valueChange)="onRoleChange($event)" [(value)]="roleSelected">
+              @for (role of roles; track role) {
+                <mat-option [value]="role">
+                  {{ role | titlecase }}
+                </mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </div>
+      } @else {
+        <div></div>
+      }
+    } @else {
+      <div></div>
+    }
+    <div class="infos">
+      @if (user) {
+        <a class="user" routerLink="info">
+          <mat-icon>perm_identity</mat-icon>
+          <p>Bonjour <b>{{ user.mail }}</b></p>
+        </a>
+        <button class="btn-action" mat-flat-button (click)="logout()">Se deconnecter</button>
+      } @else {
+        <a class="btn-action" mat-flat-button routerLink="login">Se connecter</a>
+      }
+    </div>
+  </div>
+  <ng-content/>
+</header>

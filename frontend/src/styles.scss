@@ -1,0 +1,208 @@
+// Custom Theming for Angular Material
+// For more information: https://material.angular.io/guide/theming
+@use '@angular/material' as mat;
+// Plus imports for other components in your app.
+
+// Include the common styles for Angular Material. We include this here so that you only
+// have to load a single css file for Angular Material in your app.
+// Be sure that you only ever include this mixin once!
+@include mat.core();
+
+// Define the theme object.
+$frontend-theme: mat.define-theme((
+  color: (
+    theme-type: light,
+    primary: mat.$azure-palette,
+    tertiary: mat.$blue-palette,
+  ),
+  density: (
+    scale: 0,
+  )
+));
+
+
+
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+
+/* Application globale */
+* {
+  font-family: 'Lexend', sans-serif;
+}
+
+// Include theme styles for core and each component used in your app.
+// Alternatively, you can import and @include the theme mixins for each component
+// that you are using.
+:root {
+  @include mat.all-component-themes($frontend-theme);
+}
+
+// Comment out the line below if you want to use the pre-defined typography utility classes.
+// For more information: https://material.angular.io/guide/typography#using-typography-styles-in-your-application.
+// @include mat.typography-hierarchy($frontend-theme);
+
+// Comment out the line below if you want to use the deprecated `color` inputs.
+// @include mat.color-variants-backwards-compatibility($frontend-theme);
+/* You can add global styles to this file, and also import other style files */
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Montserrat, sans-serif;
+  background-color: white;
+}
+
+
+.btn-action {
+  height: 40px !important;
+  text-align: center !important;
+  border-radius: 10px !important;
+  background: #fff !important;
+  border: 2px solid #008CBA !important;
+  color: #008CBA !important;
+  cursor: pointer !important;
+  transition: all 0.25s ease !important;
+
+  &:hover {
+    color: white !important;
+    background: #008CBA !important;
+  }
+
+  &:disabled {
+    border: 2px solid #707070 !important;
+    color: #707070 !important;
+  }
+}
+.btn-modal {
+  height: 40px !important;
+  text-align: center !important;
+  border-radius: 10px !important;
+  background: #f9f9f9 !important;
+  border: 2px solid #A1C4D9 !important;
+  color: #3D6A8C !important;
+  cursor: pointer !important;
+  transition: all 0.25s ease !important;
+}
+
+.btn-modal:hover {
+  color: #fff !important;
+  background: #3D6A8C !important;
+}
+
+.btn-modal:disabled {
+  border: 2px solid #E0E0E0 !important;
+  color: #E0E0E0 !important;
+  background: #F5F5F5 !important;
+}
+
+table{
+  background-color: white !important;
+}
+
+.card {
+  height: fit-content;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  border-radius: 25px;
+  background: white;
+  padding: 2.5%;
+
+  h3 {
+    margin: 0;
+    text-decoration: underline;
+  }
+
+  h4 {
+    margin-bottom: 1.5%;
+    margin-top: 3%;
+    text-decoration: underline;
+  }
+
+  .actions{
+    text-align: end;
+  }
+}
+
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: normal;
+}
+
+.correct {
+  color: #28a745;
+}
+
+.incorrect {
+  color: #dc3545;
+}
+
+.form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: black;
+
+  form {
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    border-radius: 25px;
+    padding: 50px;
+    background: white;
+    width: 40vw;
+  }
+
+  mat-form-field {
+    margin-bottom: 15px;
+  }
+
+  mat-progress-spinner {
+    margin: auto;
+    width: 10% !important;
+  }
+}
+
+//.question {
+//  width: 15vw;
+//  padding: 30px;
+//  border-radius: 15px;
+//  background: #e3f4fe;
+//  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+//}
+
+.mat-mdc-snack-bar-container {
+  &.snackbar-success {
+    --mdc-snackbar-container-color: #4caf50;
+
+  }
+  &.snackbar-error {
+    --mdc-snackbar-container-color: #f44336;
+  }
+  &.snackbar-info {
+    --mdc-snackbar-container-color:  #2196f3;
+  }
+  button {
+    color: white !important;
+  }
+}
+
+
+
+.grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.contenu {
+  display: flex;
+  flex-direction: column;
+  button, a {
+    margin-top: 15px !important;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+
+

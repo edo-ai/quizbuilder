@@ -1,0 +1,36 @@
+h2 {
+  text-align: center;
+}
+
+h3 {
+  text-align: center;
+}
+
+.llm{
+  display:flex;
+  flex-direction: column;
+  width: fit-content;
+}
+table {
+  margin-bottom: 10px;
+}
+
+.filtres {
+  display: flex;
+  gap: 20px;
+}
+
+.actions-cell {
+  display: flex;
+  gap: 10px;
+}
+
+
+.icon-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 10px 10px 10px 10px;
+  background: none;
+  cursor: pointer;
+}

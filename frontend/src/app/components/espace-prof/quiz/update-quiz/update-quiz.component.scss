@@ -1,0 +1,77 @@
+.grid {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  column-gap: 4%;
+}
+
+.info {
+  .quiz-header{
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    column-gap: 2%;
+
+    mat-form-field{
+      width: 100%;
+    }
+
+  }
+
+  .questions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+  }
+  .question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f0f8ff;
+    padding: 15px;
+    border-radius: 10px;
+    gap:10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  }
+
+  .question:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  .question-content {
+    font-size: 16px;
+    font-weight: 500;
+    color: #333;
+  }
+
+  .question-actions {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .question-actions button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease-in-out;
+  }
+
+  .question-actions button:hover {
+    transform: scale(1.1);
+  }
+
+}
+.groups {
+  .group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.save {
+  margin-top: 10px;
+  text-align: end;
+}
+

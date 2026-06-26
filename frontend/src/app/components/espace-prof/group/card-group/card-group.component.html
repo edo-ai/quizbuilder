@@ -1,0 +1,28 @@
+<div class="card">
+  <h3>Groupe : <b>{{ group.name }}</b></h3>
+
+  @if (checkRolePresence(group.users, 'student')) {
+    <h4>Elèves</h4>
+    @for (user of group.users; track user) {
+      @if (user.role === 'student') {
+        <span>{{ user.mail }}</span>
+      }
+    }
+  }
+  @if (checkRolePresence(group.users, 'teacher')) {
+    <h4>Professeurs</h4>
+    @for (user of group.users; track user) {
+      @if (user.role === 'teacher') {
+        <span>{{ user.mail }}</span>
+      }
+    }
+  }
+  <div class="actions">
+    <button mat-icon-button (click)="editGroup(group)">
+      <mat-icon>edit</mat-icon>
+    </button>
+    <button mat-icon-button (click)="openConfirmDialog()">
+      <mat-icon>delete</mat-icon>
+    </button>
+  </div>
+</div>

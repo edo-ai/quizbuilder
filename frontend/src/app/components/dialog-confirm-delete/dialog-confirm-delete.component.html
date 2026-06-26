@@ -1,0 +1,8 @@
+<h2 mat-dialog-title class="dialog-title">Confirmer la suppression</h2>
+<mat-dialog-content class="dialog-content">
+  <p>Êtes-vous sûr de vouloir supprimer <strong>{{ data.itemName }}</strong> ?</p>
+</mat-dialog-content>
+<mat-dialog-actions class="dialog-actions">
+  <button mat-button (click)="onCancel()">Annuler</button>
+  <button mat-button (click)="onConfirm()">Supprimer</button>
+</mat-dialog-actions>

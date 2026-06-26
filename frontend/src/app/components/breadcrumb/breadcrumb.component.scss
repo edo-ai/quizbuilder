@@ -1,0 +1,19 @@
+.breadcrumb {
+  padding-left: 20px;
+  display: flex;
+}
+.breadcrumb a {
+  mat-icon{
+    margin-right: 5px;
+  }
+  display: flex;
+  align-items: center;
+}
+
+.breadcrumb span{
+  display: flex;
+  align-items: center;
+  margin-left: 10px;
+  margin-right: 10px;
+}
+

@@ -1,0 +1,41 @@
+
+mat-form-field {
+  margin-top: 10px !important;
+}
+
+.question-input {
+  width: 100% !important;
+  margin-bottom: 5px !important;
+}
+
+.reponse{
+  width: 100%;
+  display: flex;
+  align-items: center;
+
+  .action-btn{
+    margin-bottom: 10px !important;
+  }
+  .correct-btn {
+    color: #28a745;
+  }
+
+  .incorrect-btn {
+    color: #dc3545;
+  }
+
+  mat-form-field {
+    width: 100%;
+  }
+}
+
+
+input[disabled] {
+  opacity: 1 !important;
+}
+
+input[disabled], input[disabled] {
+  color: black !important;
+  -webkit-text-fill-color: black !important;
+  cursor: default;
+}

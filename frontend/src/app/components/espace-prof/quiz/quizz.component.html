@@ -1,0 +1,13 @@
+<div>
+  <h2>
+    Gestion des quizz
+  </h2>
+  <div class="contenu">
+    <div class="grid">
+      @for (quiz of quizz; track quiz) {
+        <app-card-quiz (delete)="deleteQuiz($event)" [quiz]="quiz"></app-card-quiz>
+      }
+    </div>
+    <a class="btn-action" mat-flat-button routerLink="/quizz/new">Créer un nouveau quiz</a>
+  </div>
+</div>

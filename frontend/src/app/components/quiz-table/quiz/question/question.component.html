@@ -1,0 +1,33 @@
+<div class="question">
+  <div class="question-id">
+    @if (question.regen) {
+      Regen
+    } @else {
+      {{ quizState.currentQuestionIndex + 1 }}
+    }
+  </div>
+  <div class="question-content">{{ question.name }}</div>
+</div>
+
+@if (hasOneCorrectAnswer) {
+  <mat-radio-group  disabled={{disabled}} class="options" (change)="onRadioChange($event)">
+    @for (answer of answers; track answer) {
+      <mat-radio-button  [ngClass]="getAnswerClass(answer)" class="answer" [value]="answer">
+        {{ answer.name }}
+      </mat-radio-button>
+    }
+  </mat-radio-group>
+} @else {
+  <div class="options">
+    @for (answer of answers; track answer) {
+      <mat-checkbox
+        disabled={{disabled}}
+        class="answer"
+        (change)="onCheckboxChange($event, answer)"
+        [ngClass]="getAnswerClass(answer)"
+      >
+        {{ answer.name }}
+      </mat-checkbox>
+    }
+  </div>
+}

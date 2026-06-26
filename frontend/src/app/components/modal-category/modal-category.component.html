@@ -1,0 +1,13 @@
+<h2 mat-dialog-title>Ajouter une catégorie</h2>
+<form [formGroup]="categoryFrom">
+  <mat-dialog-content>
+    <mat-form-field appearance="outline" class="category-input">
+      <input matInput formControlName="name" placeholder="Nom de la catégorie"/>
+    </mat-form-field>
+  </mat-dialog-content>
+
+  <mat-dialog-actions>
+    <button mat-button (click)="cancel()">Annuler</button>
+    <button mat-button (click)="save()">Créer</button>
+  </mat-dialog-actions>
+</form>

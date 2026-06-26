@@ -1,0 +1,24 @@
+<div class="form">
+  <form [formGroup]="userForm" (ngSubmit)="saveChanges()">
+    <h2 class="header">Informations de l'utilisateur</h2>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Email</mat-label>
+      <input matInput formControlName="email"/>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Ancien mot de passe</mat-label>
+      <input matInput formControlName="old_password" type="password"/>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Nouveau mot de passe</mat-label>
+      <input matInput formControlName="new_password" type="password"/>
+    </mat-form-field>
+
+    <button  mat-button color="primary" type="submit" [disabled]="!userForm.dirty">
+      Sauvegarder les modifications
+    </button>
+  </form>
+</div>

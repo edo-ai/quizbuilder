@@ -1,0 +1,76 @@
+<div>
+  <h2>
+    Espace Admin
+  </h2>
+  <h3>
+    Choix du LLM
+  </h3>
+  <div class="llm">
+
+    <mat-form-field appearance="outline">
+      <mat-label>LLM</mat-label>
+      <mat-select [value]="llmSelected" (selectionChange)="changeSelectedLLM($event.value)">
+        <mat-option value="gemini">
+          Gemini
+        </mat-option>
+        <mat-option value="ollama">
+          Ollama
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+    <button class="btn-action" (click)="validateLLM()" mat-flat-button>Valider le LLM</button>
+  </div>
+  <h3>
+    Gestion des utilisateurs
+  </h3>
+  <div class="filtres">
+    <mat-form-field appearance="outline">
+      <mat-label>Filter les utilisateurs</mat-label>
+      <input matInput (input)="onInputChange($event)">
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Status</mat-label>
+      <mat-select multiple (valueChange)="onRoleFilterChange($event)" [(value)]="selectedRoles">
+        @for (role of roles; track role) {
+          <mat-option [value]="role">
+            {{ role | titlecase }}
+          </mat-option>
+        }
+
+      </mat-select>
+    </mat-form-field>
+  </div>
+  <table mat-table [dataSource]="dataSource" class="mat-elevation-z8" matSort>
+    <!-- Colonne email -->
+    <ng-container matColumnDef="mail">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Email</th>
+      <td mat-cell *matCellDef="let element">{{ element.mail }}</td>
+    </ng-container>
+
+    <!-- Colonne rôle -->
+    <ng-container matColumnDef="role">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Role</th>
+      <td mat-cell *matCellDef="let element">{{ element.role | titlecase }}</td>
+    </ng-container>
+
+    <!-- Actions -->
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Actions</th>
+      <td mat-cell *matCellDef="let element">
+        <div class="actions-cell">
+          <button mat-icon-button (click)="openUserManagementDialog(element)">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button (click)="openDeleteDialog(element)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+
+  <button class="btn-action" (click)="openUserManagementDialog()" mat-flat-button>Ajouter un nouvel utilisateur</button>
+</div>

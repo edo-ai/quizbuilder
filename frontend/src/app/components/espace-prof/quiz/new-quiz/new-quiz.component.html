@@ -1,0 +1,121 @@
+<div class="grid-new-quiz">
+  <div class="step1">
+    <h2 class="step-title">Etape 1 : Insérer un fichier</h2>
+    <div class="drag">
+      <input type="file" id="fileDropRef" (change)="onFileSelected($event)"/>
+      <img src="/assets/img/ic-upload-file.svg" alt="">
+      <h3>Glisser-déposer le fichier ici</h3>
+      <h3>ou</h3>
+      <label for="fileDropRef">Rechercher un fichier</label>
+
+    </div>
+    <div class="file-upload-status">
+      {{ file?.name || "Aucun fichier sélectioné." }}
+    </div>
+    @if (file) {
+      <div class="parser-container">
+        <span class="pre-title">Sélectionner un parser de format</span>
+        <mat-select [(value)]="format" required>
+          <mat-option value="json">JSON Format</mat-option>
+          <mat-option value="aiken">AIKEN Format</mat-option>
+        </mat-select>
+        <button class="btn-action" mat-fab extended (click)="validateFileUploaded()">
+          <mat-icon>file_upload</mat-icon>
+          Importer ce fichier
+        </button>
+      </div>
+    }
+  </div>
+  @if (displayStep2) {
+    <div class="step2" [formGroup]="quizForm">
+      <h2 class="step-title">Etape 2 : Modifier le quiz</h2>
+      <div class="quiz-name-container">
+        <span class="pre-title">Nom du quiz</span>
+        <div class="quiz-name">
+          <mat-form-field appearance="outline">
+            <input matInput formControlName="quizName"/>
+            @if (quizForm.get('quizName')?.hasError('required')) {
+              <mat-error>
+                Le nom du quiz est requis
+              </mat-error>
+            }
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="category-container">
+        <span class="pre-title">Catégorie</span>
+        <div class="category">
+          <mat-select
+            id="select-category"
+            [value]="selectedCategory"
+            (selectionChange)="onSelectionChange($event)" required>
+            @for (category of categories; track category) {
+              <mat-option [value]="category.name">
+                {{ category.name }}
+              </mat-option>
+            }
+          </mat-select>
+          <button mat-icon-button (click)="addNewCategory()">
+            <mat-icon>add</mat-icon>
+          </button>
+        </div>
+      </div>
+      <span class="pre-title">Questions</span>
+      <div class="questions-list">
+        @for (question of parsedData!.questions; track question) {
+          <div class="question">
+            <div class="question-content">{{ question.name }}</div>
+            <div class="question-actions">
+              <button mat-icon-button>
+                <mat-icon (click)="examineQuestion(question)">visibility</mat-icon>
+              </button>
+              <button mat-icon-button>
+                <mat-icon (click)="editQuestion(question)">edit</mat-icon>
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="actions">
+        <button class="btn-action" mat-fab extended (click)="addQuestion()">
+          <mat-icon>add</mat-icon>
+          Ajouter une question
+        </button>
+      </div>
+    </div>
+
+    <div class="groups">
+      <h2 class="step-title">Affilier aux groupes</h2>
+      <div class=>
+        @for (group of selectedGroup; track group) {
+          <div class="group">
+            {{ group.name }}
+            <button mat-icon-button (click)="removeGroup(group)">
+              <mat-icon>remove</mat-icon>
+            </button>
+          </div>
+        }
+      </div>
+      <div>
+        <h3>Liste des groupes</h3>
+        @for (group of availableGroups; track group) {
+          <div class="group">
+            {{ group.name }}
+            <button mat-icon-button (click)="addGroup(group)">
+              <mat-icon>add</mat-icon>
+            </button>
+          </div>
+        }
+      </div>
+
+    </div>
+  }
+</div>
+<div class="save">
+  <button class="btn-action" mat-fab extended (click)="createNewQuiz()">
+    <mat-icon>save</mat-icon>
+    Sauvegarder ce nouveau quiz
+  </button>
+</div>
+

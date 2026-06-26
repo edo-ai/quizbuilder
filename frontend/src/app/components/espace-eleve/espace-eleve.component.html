@@ -1,0 +1,15 @@
+<div>
+  <h2>
+    Quiz et tests de connaissances
+  </h2>
+  <h3>
+    Plusieurs questions vous seront posées.<br>Après validation de chaque question, si vous vous êtes trompés, elle sera
+    automatiquement régénérée grâce à un prompt IA et reposée à la fin du quiz.<br>Bon entraînement!
+  </h3>
+
+  @if (quizz.length == 0) {
+    <span>Aucun quiz n'est disponible pour le moment.</span>
+  } @else {
+    <app-quiz-table [dataSource]="quizz"></app-quiz-table>
+  }
+</div>

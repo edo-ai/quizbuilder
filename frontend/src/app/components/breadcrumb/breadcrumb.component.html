@@ -1,0 +1,14 @@
+<nav>
+  <div class="breadcrumb">
+    @for (breadcrumb of breadcrumbs; track breadcrumb) {
+      @if (breadcrumb.url == '') {
+        <a [routerLink]="breadcrumb.url">
+          <mat-icon>home</mat-icon>
+          {{ breadcrumb.label }}</a>
+      } @else {
+        <span>></span>
+        <a [routerLink]="breadcrumb.url">{{ breadcrumb.label }}</a>
+      }
+    }
+  </div>
+</nav>

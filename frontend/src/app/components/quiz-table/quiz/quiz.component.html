@@ -1,0 +1,97 @@
+<div class="quiz-container">
+  @if (quizState.currentQuestionIndex === 0) {
+    <h3 class="quiz-title">
+      Bienvenue sur le quiz : {{ quizData?.name }}
+    </h3>
+  }
+
+  <div class="quiz-header">
+    @if (quizData) {
+      <div class="quiz-progress-info">
+        <span class="question-counter">
+          Question {{ quizState.currentQuestionIndex + 1 }} / {{ quizState.totalQuestions }}
+        </span>
+        <span class="progress-percentage">
+            Progression: {{ (quizState.currentQuestionIndex + 1) / quizState.totalQuestions * 100 | number : '1.0-2' }}%
+        </span>
+      </div>
+      <div class="progress-bar">
+        <div
+          class="progress-fill"
+          [style.width.%]="(quizState.currentQuestionIndex + 1) / quizState.totalQuestions * 100">
+        </div>
+      </div>
+    }
+  </div>
+
+  @if (quizData) {
+    @if (getCurrentQuestion() != undefined) {
+      <app-question
+        [quizState]="quizState"
+        [question]="getCurrentQuestion()!"
+        [answers]="getCurrentQuestion()?.answers || []"
+        [disabled]="questionState.isSubmitted"
+        (selectedAnswers)="onAnswerSelection($event)"
+      ></app-question>
+
+      <div class="quiz-actions">
+        @if (!questionState.isSubmitted) {
+          <button
+            class="btn-action"
+            mat-flat-button
+            color="primary"
+            (click)="submitAnswer()"
+            [disabled]="questionState.userSelectedAnswers.length === 0"
+          >
+            Valider
+          </button>
+        } @else{
+          @if (quizState.isGeneratingQuestion) {
+            <div class="generating-question">
+              <mat-spinner diameter="24"></mat-spinner>
+              <span>Génération d'une nouvelle question...</span>
+            </div>
+          }
+          @if (shouldShowFinishButton) {
+            <button
+              class="btn-action"
+              mat-flat-button
+              color="primary"
+              (click)="finishQuiz()"
+            >
+              Terminer le quiz
+            </button>
+          }
+          @else if (shouldShowNextButton) {
+            <button
+              class="btn-action"
+              mat-flat-button
+              color="primary"
+              (click)="proceedToNextQuestion()"
+            >
+              Question suivante
+            </button>
+          }
+        }
+
+        <div class="answer-feedback">
+          @if (questionState.answeredCorrectly !== null) {
+            @if (questionState.answeredCorrectly) {
+              Réponse(s) correcte(s) !
+              <mat-icon class="correct">check</mat-icon>
+            } @else {
+              Réponse(s) incorrecte(s)
+              <mat-icon class="incorrect">close</mat-icon>
+
+            }
+          }
+        </div>
+      </div>
+    }
+  } @else {
+    <div class="loading-container">
+      <mat-spinner diameter="40"></mat-spinner>
+      <span>Chargement du quiz...</span>
+    </div>
+  }
+</div>

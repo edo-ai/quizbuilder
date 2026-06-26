@@ -1,0 +1,23 @@
+@if (user != null) {
+  @if(user.temp_role != null){
+    @if (user.temp_role == Role.TEACHER) {
+      <app-espace-prof></app-espace-prof>
+    } @else if (user.temp_role == Role.STUDENT) {
+      <app-espace-eleve></app-espace-eleve>
+    } @else {
+      <app-espace-admin></app-espace-admin>
+    }
+  }@else{
+    @if (user.role == Role.TEACHER) {
+      <app-espace-prof></app-espace-prof>
+    } @else if (user.role == Role.STUDENT) {
+      <app-espace-eleve></app-espace-eleve>
+    } @else {
+      <app-espace-admin></app-espace-admin>
+    }
+  }
+} @else {
+  <h1>Connectez-vous !</h1>
+  <app-login></app-login>
+}
+

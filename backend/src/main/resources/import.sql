@@ -1,0 +1,2 @@
+INSERT INTO users (mail, password, role) VALUES ('admin@admin.com', '$2a$10$S1mU6qFKdUzij769DElAfu0cr0FKuFJH1QZRc0eH5yv/zytEElwWi', 'admin');
+INSERT INTO llm (id, model) VALUES (1, 'gemini') ON CONFLICT (id) DO NOTHING;

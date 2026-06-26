@@ -1,0 +1,182 @@
+
+  /* Container principal */
+.quiz-container {
+  padding: 2rem;
+  margin: 0 auto;
+}
+/* Style du filtre */
+.filter-section {
+  width: 100%;
+  max-width: 300px;
+}
+mat-form-field {
+  width: 100%;
+}
+
+
+/* Refonte complète du tableau */
+.mat-elevation-z8 {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
+  background: white;
+}
+
+/* En-têtes de colonnes avec style distinct */
+th.mat-header-cell {
+  background-color: #f0f2f5;
+  color: #2c3e50;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 16px 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: none;
+}
+
+/* Style des cellules */
+td.mat-cell {
+  padding: 16px 20px;
+  color: #34495e;
+  font-size: 1rem;
+  border: none;
+  font-weight: 400;
+}
+
+/* Style spécial pour la première colonne */
+td.mat-cell:first-child {
+  font-weight: 600;
+  color: #1a365d;
+}
+
+/* Bordure supérieure pour chaque ligne */
+tr.mat-row {
+  border-top: 1px solid #edf2f7;
+  transition: all 0.3s ease;
+}
+
+/* Effet de survol distinct */
+tr.mat-row:hover {
+  background-color: #f8fafc;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  z-index: 1;
+  position: relative;
+}
+
+/* Cellule du bouton */
+.go-quiz {
+  text-align: right;
+}
+
+/* Espacement entre les lignes */
+tr.mat-row:not(:last-child) {
+  margin-bottom: 4px;
+}
+
+/* Style pour le nombre de questions */
+td.mat-cell:nth-child(3) {
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+  .mat-elevation-z8 {
+    border-radius: 8px;
+  }
+
+  th.mat-header-cell,
+  td.mat-cell {
+    padding: 12px 16px;
+  }
+}
+
+
+
+.go-quiz-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 0.8rem;
+  background-color: rgba(99, 102, 241, 0.03);
+  color: rgb(115, 118, 234);
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.875rem;
+  border: 1px solid rgba(99, 102, 241, 0.1);
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+  user-select: none;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animation de brillance au survol */
+.go-quiz-button:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.4) 50%,
+      rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-25deg);
+  transition: all 0.75s;
+  opacity: 0;
+}
+
+.go-quiz-button:hover:before {
+  animation: shine 1s;
+  opacity: 1;
+}
+
+@keyframes shine {
+  100% {
+    left: 125%;
+  }
+}
+
+.go-quiz-button:hover {
+  background-color: rgba(99, 102, 241, 0.1);
+  transform: translateY(-1px);
+}
+
+.go-quiz-button:active {
+  background-color: rgba(99, 102, 241, 0.15);
+  transform: translateY(1px);
+}
+
+.go-quiz-button:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+}
+
+.go-quiz-button mat-icon {
+  margin-left: 0.3rem;
+  font-size: 16px;
+  height: 16px;
+  width: 16px;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.go-quiz-button:hover mat-icon {
+  animation: bounceX 0.5s;
+}
+
+@keyframes bounceX {
+  0%, 100% {
+    transform: translateX(2px);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+}
